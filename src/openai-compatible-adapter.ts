@@ -366,9 +366,9 @@ export class OpenAICompatibleAdapter implements DecisionAdapter {
       this.costRates = Object.freeze({ offPeak: peakRates, peak: peakRates })
     } else if (provider === 'ollama') {
       const zeroRates = Object.freeze({
-        inputCacheHitPer1M: 0,
-        inputCacheMissPer1M: 0,
-        outputPer1M: 0,
+        cacheHitInput: 0,
+        cacheMissInput: 0,
+        output: 0,
       })
       this.costRates = Object.freeze({ offPeak: zeroRates, peak: zeroRates })
     } else {

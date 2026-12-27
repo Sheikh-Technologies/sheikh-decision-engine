@@ -23,7 +23,7 @@ function mockLogprobsFetch(token: string, logprob = -0.05): { fetch: SdeFetch; u
                   logprob,
                   top_logprobs: [
                     { token, logprob },
-                    { token: token === 'O' ? 'N' : 'O', logprob: -3.2 },
+                    { token: token === 'Y' ? 'N' : 'Y', logprob: -3.2 },
                   ],
                 },
               ],
@@ -40,7 +40,7 @@ function mockLogprobsFetch(token: string, logprob = -0.05): { fetch: SdeFetch; u
 
 describe('SDE v1.5 — presets Gemini et Ollama local (0 $)', () => {
   it('gemini preset ancre generativelanguage.googleapis.com en HTTPS strict', async () => {
-    const mock = mockLogprobsFetch('O')
+    const mock = mockLogprobsFetch('Y')
     const engine = createDecisionEngine({
       provider: 'gemini',
       apiKey: 'test-gemini-key',
@@ -83,7 +83,7 @@ describe('SDE v1.5 — presets Gemini et Ollama local (0 $)', () => {
   })
 
   it('ollama local fonctionne sur 127.0.0.1 avec coût garanti à 0 $', async () => {
-    const mock = mockLogprobsFetch('O')
+    const mock = mockLogprobsFetch('Y')
     const engine = createDecisionEngine({
       provider: 'ollama',
       apiKey: 'ollama',
