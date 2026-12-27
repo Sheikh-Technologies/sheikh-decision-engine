@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/sheikh-technologies-logo.svg" alt="Sheikh Technologies — Sheikh Decision Engine (SDE)" width="88" height="88" />
+</p>
+
 # Sheikh Decision Engine (SDE) Core v1.4 — Sheikh Technologies
 
 Moteur de décision probabiliste calibré, portable et sans dépendance, aligné sur le contrat de TypeSafe Jev 1.14 / Gemini Decision 2 / `dgem` : trois primitives (`noul`, `choice`, `score`), distributions complètes, métriques recalculées indépendamment, politique de seuils en code et **multi-fournisseurs BYOK** (DeepSeek, Kimi/Moonshot, OpenAI, Anthropic Claude, OpenRouter, Together, Fireworks, Mistral, vLLM/SGLang ou proxy privé) avec **l'API du client**.
