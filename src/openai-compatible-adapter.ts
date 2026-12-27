@@ -35,6 +35,8 @@ export type OpenAICompatibleProvider =
   | 'deepseek'
   | 'kimi'
   | 'openai'
+  | 'gemini'
+  | 'ollama'
   | 'openrouter'
   | 'together'
   | 'fireworks'
@@ -160,6 +162,16 @@ export const OPENAI_COMPATIBLE_PRESETS: Readonly<
     defaultModel: 'gpt-6-luna',
     allowedHosts: ['api.openai.com'],
   }),
+  gemini: Object.freeze({
+    endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+    defaultModel: 'gemini-2.5-flash',
+    allowedHosts: ['generativelanguage.googleapis.com'],
+  }),
+  ollama: Object.freeze({
+    endpoint: 'http://127.0.0.1:11434/v1/chat/completions',
+    defaultModel: 'llama3.2',
+    allowedHosts: ['127.0.0.1', 'localhost'],
+  }),
   openrouter: Object.freeze({
     endpoint: 'https://openrouter.ai/api/v1/chat/completions',
     allowedHosts: ['openrouter.ai'],
@@ -179,7 +191,7 @@ export const OPENAI_COMPATIBLE_PRESETS: Readonly<
 })
 
 const PROVIDERS: readonly OpenAICompatibleProvider[] = [
-  'deepseek', 'kimi', 'openai', 'openrouter', 'together', 'fireworks', 'mistral', 'custom',
+  'deepseek', 'kimi', 'openai', 'gemini', 'ollama', 'openrouter', 'together', 'fireworks', 'mistral', 'custom',
 ]
 
 /** Prompt système constant pour les fournisseurs OpenAI-compatibles. */
@@ -286,10 +298,11 @@ export class OpenAICompatibleAdapter implements DecisionAdapter {
     if (options.allowPrivateNetwork !== undefined && typeof options.allowPrivateNetwork !== 'boolean') {
       throw new SdeError('INVALID_INPUT')
     }
-    if (provider !== 'custom' && options.allowPrivateNetwork === true) {
+    if (provider !== 'custom' && provider !== 'ollama' && options.allowPrivateNetwork === true) {
       throw new SdeError('INVALID_INPUT')
     }
-    const allowPrivateNetwork = provider === 'custom' ? (options.allowPrivateNetwork ?? false) : false
+    const allowPrivateNetwork =
+      provider === 'custom' || provider === 'ollama' ? (options.allowPrivateNetwork ?? false) : false
     let allowedHosts: readonly string[]
     let bodyExtras: Readonly<Record<string, unknown>>
     if (provider === 'custom') {
@@ -351,6 +364,13 @@ export class OpenAICompatibleAdapter implements DecisionAdapter {
     } else if (provider === 'kimi' && model === 'kimi-k3.1-pro') {
       const peakRates = PROVIDER_CONSERVATIVE_PEAK_RATES.kimi
       this.costRates = Object.freeze({ offPeak: peakRates, peak: peakRates })
+    } else if (provider === 'ollama') {
+      const zeroRates = Object.freeze({
+        inputCacheHitPer1M: 0,
+        inputCacheMissPer1M: 0,
+        outputPer1M: 0,
+      })
+      this.costRates = Object.freeze({ offPeak: zeroRates, peak: zeroRates })
     } else {
       this.costRates = undefined
     }

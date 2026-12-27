@@ -1,9 +1,27 @@
 {
-  "name": "sheikh-decision-engine",
-  "version": "1.4.0",
-  "description": "SDE Core v1.4 — moteur de décision probabiliste calibré, agnostique (fournisseurs & domaines), plafond budgétaire pessimiste, cache isolé SHA-256, zéro dépendance, Web Standards.",
+  "name": "@sheikh-technologies/decision-engine",
+  "version": "1.5.0",
+  "description": "SDE Core v1.5 — moteur de décision probabiliste calibré, agnostique (DeepSeek, OpenAI, Anthropic, Gemini, Ollama local), plafond budgétaire pessimiste, cache isolé SHA-256, zéro dépendance, Web Standards.",
   "author": "Sheikh Technologies",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sheikh-Technologies/sheikh-decision-engine.git"
+  },
+  "homepage": "https://github.com/Sheikh-Technologies/sheikh-decision-engine#readme",
+  "bugs": {
+    "url": "https://github.com/Sheikh-Technologies/sheikh-decision-engine/issues"
+  },
+  "files": [
+    "src/",
+    "bench/RESULTS.md",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "llm",
     "routing",

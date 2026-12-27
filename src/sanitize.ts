@@ -350,11 +350,15 @@ export function validateEndpointUrl(
   } catch {
     throw new SdeError('INVALID_URL')
   }
-  if (parsed.protocol !== 'https:') throw new SdeError('INVALID_URL')
   if (parsed.username !== '' || parsed.password !== '') throw new SdeError('INVALID_URL')
   if (parsed.hostname.length === 0) throw new SdeError('INVALID_URL')
-  if (parsed.port !== '') throw new SdeError('INVALID_URL')
   const hostname = parsed.hostname.toLowerCase()
+  const isStrictLoopback = hostname === '127.0.0.1' || hostname === 'localhost'
+  const allowLocalHttp = allowPrivateNetwork && isStrictLoopback
+  if (parsed.protocol !== 'https:' && !(allowLocalHttp && parsed.protocol === 'http:')) {
+    throw new SdeError('INVALID_URL')
+  }
+  if (parsed.port !== '' && !allowLocalHttp) throw new SdeError('INVALID_URL')
   if (!allowPrivateNetwork && isPrivateOrReservedHost(hostname)) throw new SdeError('INVALID_URL')
   if (!hosts.has(hostname)) throw new SdeError('INVALID_URL')
   return parsed.href

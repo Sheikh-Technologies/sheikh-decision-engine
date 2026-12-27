@@ -81,7 +81,7 @@ export const SDE_FACTORY_PRESETS: Readonly<Record<SdePreset, SdePresetDefinition
 })
 
 const PROVIDERS: readonly SdeProvider[] = [
-  'deepseek', 'kimi', 'openai', 'anthropic', 'openrouter', 'together', 'fireworks', 'mistral', 'custom',
+  'deepseek', 'kimi', 'openai', 'gemini', 'ollama', 'anthropic', 'openrouter', 'together', 'fireworks', 'mistral', 'custom',
 ]
 const PRESETS: readonly SdePreset[] = ['strict', 'balanced', 'fast']
 const DEBIAS_MODES: readonly ChoiceDebiasMode[] = ['auto', 'none', 'cyclic']
@@ -141,7 +141,7 @@ function validateAdapterConfig(config: AdapterConfigBase): void {
   if (config.allowPrivateNetwork !== undefined && typeof config.allowPrivateNetwork !== 'boolean') {
     throw new SdeError('INVALID_INPUT')
   }
-  if (config.allowPrivateNetwork === true && config.provider !== 'custom') {
+  if (config.allowPrivateNetwork === true && config.provider !== 'custom' && config.provider !== 'ollama') {
     throw new SdeError('INVALID_INPUT')
   }
   if (config.batchMode !== undefined && config.batchMode !== 'single' && config.batchMode !== 'multi') {
