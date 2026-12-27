@@ -1,0 +1,31 @@
+name: SDE Core CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-bench:
+    name: Node 24 Tests & Offline Benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+
+      - name: Run unit tests (offline)
+        run: node --test --test-isolation=none tests/*.test.ts
+
+      - name: Run offline benchmark (no network)
+        run: node bench/run-bench.ts

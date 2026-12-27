@@ -1,0 +1,34 @@
+{
+  "name": "sheikh-decision-engine",
+  "version": "1.4.0",
+  "description": "SDE Core v1.4 — moteur de décision probabiliste calibré, agnostique (fournisseurs & domaines), plafond budgétaire pessimiste, cache isolé SHA-256, zéro dépendance, Web Standards.",
+  "author": "Sheikh Technologies",
+  "type": "module",
+  "keywords": [
+    "llm",
+    "routing",
+    "decision-engine",
+    "calibration",
+    "logprobs",
+    "probabilistic",
+    "typescript",
+    "zero-dependency",
+    "web-standards",
+    "cloudflare-workers",
+    "byok",
+    "ai-safety"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/*.test.ts",
+    "bench": "node bench/run-bench.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "license": "Apache-2.0"
+}
