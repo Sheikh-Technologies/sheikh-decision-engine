@@ -471,7 +471,7 @@ describe('SDE v1.2 — createDecisionEngine : façade, presets, cache et validat
     const base = { provider: 'kimi' as const, apiKey: 'k' }
     for (const [options, code] of [
       [null, 'INVALID_INPUT'],
-      [{ ...base, provider: 'gemini' }, 'INVALID_INPUT'],
+      [{ ...base, provider: 'unknown_provider' }, 'INVALID_INPUT'],
       [{ ...base, apiKey: '   ' }, 'INVALID_INPUT'],
       [{ ...base, apiKey: 42 }, 'INVALID_INPUT'],
       [{ ...base, preset: 'turbo' }, 'INVALID_INPUT'],

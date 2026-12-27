@@ -47,7 +47,7 @@ describe('SDE v1.5 — presets Gemini et Ollama local (0 $)', () => {
       fetch: mock.fetch,
     })
     const res = await engine.decide({
-      state: { amount: 42 },
+      state: 'Montant facture : 42 CHF',
       questions: [{ id: 'q1', kind: 'noul', prompt: 'Montant positif ?' }],
     })
     assert.equal(res.decisions[0].answer, true)
@@ -91,7 +91,7 @@ describe('SDE v1.5 — presets Gemini et Ollama local (0 $)', () => {
       fetch: mock.fetch,
     })
     const res = await engine.decide({
-      state: { text: 'ok' },
+      state: 'Statut : ok',
       questions: [{ id: 'q_local', kind: 'noul', prompt: 'Valide ?' }],
     })
     assert.equal(res.decisions[0].answer, true)
