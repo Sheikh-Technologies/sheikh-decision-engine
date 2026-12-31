@@ -1,36 +1,36 @@
-# Contribuer à Sheikh Decision Engine (SDE) Core
+# Contributing to Sheikh Decision Engine (SDE) Core
 
-Merci pour votre intérêt ! Ce dépôt privilégie la sobriété, la sécurité fail-closed et la portabilité stricte.
+Thank you for your interest in contributing! This repository prioritizes minimalism, fail-closed security, and strict runtime portability.
 
-## Prérequis
+## Prerequisites
 
-- **Node.js 24+** (exécution native des fichiers TypeScript via type-stripping).
-- Aucune installation de dépendance (`npm install`) n'est requise pour exécuter les tests ou le benchmark hors ligne.
+- **Node.js 24+** (runs TypeScript files directly via native type stripping).
+- No dependency installation (`npm install`) is required to run tests or the offline benchmark.
 
-## Principes techniques obligatoires
+## Mandatory Engineering Principles
 
-1. **Zéro dépendance dans `src/`** : n'ajoutez aucun paquet `dependencies` ni `devDependencies` au cœur.
-2. **Web Standards uniquement dans `src/`** : aucun import `node:*`, aucun accès à `process.env`, aucun `eval`/`Function`/`child_process`, afin de préserver la compatibilité Cloudflare Workers et Node.js 24+.
-3. **TypeScript strict effaçable** : respectez `erasableSyntaxOnly`, `verbatimModuleSyntax` et les imports explicites en `.ts` (pas d'`enum`, pas de `namespace`, pas de parameter properties).
-4. **Sécurité & confidentialité** : aucun secret, aucune clé API, aucun chemin local personnel ni donnée réelle dans les commits, tests, benchmarks ou issues. Utilisez uniquement des données fictives.
+1. **Zero dependencies in `src/`**: do not add `dependencies` or `devDependencies` to the core package.
+2. **Web Standards only in `src/`**: no `node:*` imports, no `process.env` access, and no `eval`/`Function`/`child_process`, preserving compatibility with Cloudflare Workers and Node.js 24+.
+3. **Strict erasable TypeScript**: follow `erasableSyntaxOnly`, `verbatimModuleSyntax`, and explicit `.ts` import extensions (no `enum`, no `namespace`, no parameter properties).
+4. **Security & privacy**: never include secrets, API keys, personal local paths, or real customer data in commits, tests, benchmarks, or issues. Use synthetic data only.
 
-## Vérifications avant proposition (PR)
+## Checks Before Opening a PR
 
 ```bash
-node --test --test-isolation=none tests/*.test.ts
-node bench/run-bench.ts
+npm test
+npm run bench
 ```
 
-Si `tsc` et `oxlint` sont disponibles dans votre environnement :
+If `tsc` and `oxlint` are available in your environment:
 
 ```bash
 npx tsc -p tsconfig.json --noEmit
 npx oxlint src tests bench
 ```
 
-## Processus
+## Workflow
 
-1. Ouvrez une branche dédiée et gardez des changements ciblés et testés.
-2. Décrivez clairement le comportement attendu, la couverture de test ajoutée et les limites connues.
-3. Ne lancez jamais le mode `--live` dans la CI ; toute mesure live est strictement manuelle et opt-in.
-4. En soumettant une contribution, vous acceptez qu'elle soit distribuée sous **Apache License 2.0**.
+1. Open a focused branch and keep changes minimal and tested.
+2. Clearly describe expected behavior, added test coverage, and known limits.
+3. Never run `--live` mode in CI; live provider runs are strictly manual and opt-in.
+4. By submitting a contribution, you agree that it is licensed under the **Apache License 2.0**.
